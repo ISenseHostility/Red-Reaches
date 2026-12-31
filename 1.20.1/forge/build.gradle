@@ -5,7 +5,12 @@ plugins {
 apply from: rootProject.file('gradle/mod.gradle')
 
 legacyForge {
-	version = "$minecraft_version-$forge_version"
+	enable {
+		forgeVersion = "$minecraft_version-$forge_version"
+		// On a build server the plugin would skip this to save time. The game it compiles against then has
+		// parameters that are all called the same, and no class without a name can extend one of its classes.
+		disableRecompilation = false
+	}
 	mods {
 		redreaches {
 			sourceSet sourceSets.main
