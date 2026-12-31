@@ -1,0 +1,66 @@
+package io.redreaches.platform;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** What our blocks are built on. It hides what this version of the game does in its own way. */
+public abstract class PlainBlock extends Block {
+	protected PlainBlock(BlockBehaviour.Properties properties) {
+		super(properties);
+	}
+
+	/** What it becomes when something next to it has changed. */
+	protected BlockState reshape(BlockState state, Direction from, BlockState neighbor) {
+		return state;
+	}
+
+	/** Something is in it, or against it. */
+	protected void touched(ServerLevel level, BlockPos pos, Entity entity) {
+	}
+
+	/** Whether using it, with this in hand, would do anything. */
+	protected boolean isClickable(BlockState state, ItemStack held) {
+		return false;
+	}
+
+	protected boolean clicked(ServerLevel level, BlockPos pos, BlockState state, Player player, ItemStack held) {
+		return false;
+	}
+
+	@Override
+	public BlockState updateShape(BlockState state, Direction from, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+		return state.canSurvive(level, pos) ? this.reshape(state, from, neighbor) : Blocks.AIR.defaultBlockState();
+	}
+
+	@Override
+	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+		if (level instanceof ServerLevel server) {
+			this.touched(server, pos, entity);
+		}
+	}
+
+	@Override
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		ItemStack held = player.getItemInHand(hand);
+		if (hand != InteractionHand.MAIN_HAND || !this.isClickable(state, held)) {
+			return InteractionResult.PASS;
+		}
+		if (level instanceof ServerLevel server) {
+			this.clicked(server, pos, state, player, held);
+		}
+		return InteractionResult.sidedSuccess(level.isClientSide());
+	}
+}

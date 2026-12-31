@@ -1,0 +1,22 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"ingredients": [
+		{
+			"item": "minecraft:red_sand"
+		},
+		{
+			"item": "minecraft:red_sand"
+		},
+		{
+			"item": "minecraft:clay_ball"
+		},
+		{
+			"item": "minecraft:wheat"
+		}
+	],
+	"result": {
+		"item": "redreaches:adobe",
+		"count": 4
+	}
+}

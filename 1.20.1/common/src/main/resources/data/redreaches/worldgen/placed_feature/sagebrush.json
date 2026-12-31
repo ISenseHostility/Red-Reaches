@@ -1,0 +1,47 @@
+{
+	"feature": "redreaches:sagebrush",
+	"placement": [
+		{
+			"type": "minecraft:count",
+			"count": 2
+		},
+		{
+			"type": "minecraft:in_square"
+		},
+		{
+			"type": "minecraft:heightmap",
+			"heightmap": "WORLD_SURFACE_WG"
+		},
+		{
+			"type": "minecraft:biome"
+		},
+		{
+			"type": "minecraft:count",
+			"count": 9
+		},
+		{
+			"type": "minecraft:random_offset",
+			"xz_spread": {
+				"type": "minecraft:uniform",
+				"value": {
+					"min_inclusive": -6,
+					"max_inclusive": 6
+				}
+			},
+			"y_spread": {
+				"type": "minecraft:uniform",
+				"value": {
+					"min_inclusive": -2,
+					"max_inclusive": 2
+				}
+			}
+		},
+		{
+			"type": "minecraft:block_predicate_filter",
+			"predicate": {
+				"type": "minecraft:matching_blocks",
+				"blocks": "minecraft:air"
+			}
+		}
+	]
+}

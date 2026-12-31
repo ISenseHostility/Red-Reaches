@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"item": "redreaches:saguaro"
+		},
+		"title": {
+			"translate": "advancements.redreaches.root.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.root.description"
+		},
+		"frame": "task",
+		"background": "redreaches:textures/block/adobe.png",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

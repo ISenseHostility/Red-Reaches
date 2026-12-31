@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_it": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "redreaches:saguaro"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "redreaches:green_dye_from_saguaro"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_it"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"redreaches:green_dye_from_saguaro"
+		]
+	}
+}

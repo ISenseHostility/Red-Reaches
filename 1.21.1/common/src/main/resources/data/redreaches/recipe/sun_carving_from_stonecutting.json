@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:stonecutting",
+	"ingredient": {
+		"item": "redreaches:adobe"
+	},
+	"result": {
+		"id": "redreaches:sun_carving",
+		"count": 1
+	}
+}

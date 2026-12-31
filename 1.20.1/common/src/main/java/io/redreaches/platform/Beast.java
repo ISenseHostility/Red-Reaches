@@ -1,0 +1,114 @@
+package io.redreaches.platform;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.level.Level;
+
+/** What every creature of ours is built on. It hides what this version of the game does in its own way. */
+public abstract class Beast extends PathfinderMob {
+	protected Beast(EntityType<? extends Beast> type, Level level) {
+		super(type, level);
+	}
+
+	/** What players who see it have to know. Called while it is still being put together. */
+	protected void facts(Facts facts) {
+	}
+
+	/** One tick of its own will, on the server. */
+	protected void live(ServerLevel level) {
+	}
+
+	/** Somebody hits it. */
+	protected boolean struck(ServerLevel level, DamageSource source, float damage) {
+		return this.suffer(level, source, damage);
+	}
+
+	protected void write(Notes notes) {
+	}
+
+	protected void read(Notes notes) {
+	}
+
+	/** Whether it never falls hard. */
+	protected boolean isLight() {
+		return false;
+	}
+
+	/** Takes the damage, without asking further. */
+	protected final boolean suffer(ServerLevel level, DamageSource source, float damage) {
+		return super.hurt(source, damage);
+	}
+
+	protected final boolean bite(ServerLevel level, Entity target) {
+		return this.doHurtTarget(target);
+	}
+
+	protected final void setExperience(int experience) {
+		this.xpReward = experience;
+	}
+
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.facts(this.entityData::define);
+	}
+
+	@Override
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		if (this.level() instanceof ServerLevel level) {
+			this.live(level);
+		}
+	}
+
+	@Override
+	public boolean hurt(DamageSource source, float damage) {
+		if (this.level() instanceof ServerLevel level && this.isAlive()) {
+			return this.struck(level, source, damage);
+		}
+		return super.hurt(source, damage);
+	}
+
+	@Override
+	public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+		return !this.isLight() && super.causeFallDamage(distance, multiplier, source);
+	}
+
+	@Override
+	public void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		this.write(new Saved(tag));
+	}
+
+	@Override
+	public void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		this.read(new Saved(tag));
+	}
+
+	private record Saved(CompoundTag tag) implements Notes {
+		@Override
+		public void put(String key, int value) {
+			this.tag.putInt(key, value);
+		}
+
+		@Override
+		public void put(String key, boolean value) {
+			this.tag.putBoolean(key, value);
+		}
+
+		@Override
+		public int get(String key, int otherwise) {
+			return this.tag.contains(key) ? this.tag.getInt(key) : otherwise;
+		}
+
+		@Override
+		public boolean get(String key, boolean otherwise) {
+			return this.tag.contains(key) ? this.tag.getBoolean(key) : otherwise;
+		}
+	}
+}

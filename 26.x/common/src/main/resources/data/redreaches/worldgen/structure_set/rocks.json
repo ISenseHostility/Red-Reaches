@@ -1,0 +1,22 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 730118204,
+		"spacing": 9,
+		"separation": 4,
+		"exclusion_zone": {
+			"other_set": "redreaches:landmarks",
+			"chunk_count": 6
+		}
+	},
+	"structures": [
+		{
+			"structure": "redreaches:arch",
+			"weight": 1
+		},
+		{
+			"structure": "redreaches:hoodoos",
+			"weight": 1
+		}
+	]
+}

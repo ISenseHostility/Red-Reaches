@@ -1,0 +1,12 @@
+{
+	"type": "neoforge:add_features",
+	"biomes": "#redreaches:reaches",
+	"features": [
+		"redreaches:saguaro",
+		"redreaches:juniper",
+		"redreaches:sagebrush",
+		"redreaches:agave",
+		"redreaches:desert_marigold"
+	],
+	"step": "vegetal_decoration"
+}

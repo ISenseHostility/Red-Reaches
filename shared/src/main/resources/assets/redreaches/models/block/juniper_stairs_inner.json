@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "redreaches:block/juniper_planks",
+		"top": "redreaches:block/juniper_planks",
+		"side": "redreaches:block/juniper_planks"
+	}
+}

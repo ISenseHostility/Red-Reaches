@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "redreaches:block/juniper_slab"
+		},
+		"type=top": {
+			"model": "redreaches:block/juniper_slab_top"
+		},
+		"type=double": {
+			"model": "redreaches:block/juniper_planks"
+		}
+	}
+}

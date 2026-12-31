@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"#": "redreaches:adobe"
+	},
+	"pattern": [
+		"###"
+	],
+	"result": {
+		"id": "redreaches:adobe_slab",
+		"count": 6
+	}
+}

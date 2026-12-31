@@ -1,0 +1,26 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 1849051220,
+		"spacing": 20,
+		"separation": 11,
+		"exclusion_zone": {
+			"other_set": "minecraft:ruined_portals",
+			"chunk_count": 8
+		}
+	},
+	"structures": [
+		{
+			"structure": "redreaches:canyon",
+			"weight": 2
+		},
+		{
+			"structure": "redreaches:ghost_town",
+			"weight": 4
+		},
+		{
+			"structure": "redreaches:hollow_mesa",
+			"weight": 4
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_it": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "redreaches:turquoise"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "redreaches:cyan_dye_from_turquoise"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_it"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"redreaches:cyan_dye_from_turquoise"
+		]
+	}
+}

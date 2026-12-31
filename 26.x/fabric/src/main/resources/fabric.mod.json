@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "redreaches",
+	"version": "${version}",
+	"name": "${name}",
+	"description": "${description}",
+	"authors": [
+		"${author}"
+	],
+	"contact": {
+		"homepage": "${homepage}",
+		"sources": "${homepage}",
+		"issues": "${homepage}/issues"
+	},
+	"license": "${license}",
+	"icon": "assets/redreaches/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.redreaches.fabric.RedReachesFabric"
+		],
+		"client": [
+			"io.redreaches.fabric.RedReachesFabricClient"
+		]
+	},
+	"mixins": [
+		"redreaches.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}

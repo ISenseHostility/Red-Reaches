@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "red_dye",
+	"ingredients": [
+		"redreaches:saguaro_fruit"
+	],
+	"result": {
+		"id": "minecraft:red_dye"
+	}
+}

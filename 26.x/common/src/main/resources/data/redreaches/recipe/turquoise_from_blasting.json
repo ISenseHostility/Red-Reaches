@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.4,
+	"ingredient": "redreaches:turquoise_ore",
+	"result": {
+		"id": "redreaches:turquoise"
+	}
+}

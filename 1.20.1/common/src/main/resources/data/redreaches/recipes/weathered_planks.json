@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"ingredients": [
+		{
+			"tag": "minecraft:planks"
+		},
+		{
+			"tag": "minecraft:planks"
+		},
+		{
+			"tag": "minecraft:planks"
+		},
+		{
+			"tag": "minecraft:planks"
+		},
+		{
+			"item": "minecraft:red_sand"
+		}
+	],
+	"result": {
+		"item": "redreaches:weathered_planks",
+		"count": 4
+	}
+}

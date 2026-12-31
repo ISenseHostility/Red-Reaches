@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "wooden_fence",
+	"key": {
+		"W": "redreaches:juniper_planks",
+		"#": "minecraft:stick"
+	},
+	"pattern": [
+		"W#W",
+		"W#W"
+	],
+	"result": {
+		"id": "redreaches:juniper_fence",
+		"count": 3
+	}
+}

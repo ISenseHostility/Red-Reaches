@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:feather"
+		},
+		"title": {
+			"translate": "advancements.redreaches.guided.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.guided.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_it": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "redreaches:adobe"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipe": "redreaches:painted_adobe"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_it"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"redreaches:painted_adobe"
+		]
+	}
+}

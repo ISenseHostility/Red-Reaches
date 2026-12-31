@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "cyan_dye",
+	"ingredients": [
+		"redreaches:turquoise"
+	],
+	"result": {
+		"id": "minecraft:cyan_dye",
+		"count": 2
+	}
+}

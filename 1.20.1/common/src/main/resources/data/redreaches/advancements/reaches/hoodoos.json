@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/arch",
+	"display": {
+		"icon": {
+			"item": "minecraft:orange_terracotta"
+		},
+		"title": {
+			"translate": "advancements.redreaches.hoodoos.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.hoodoos.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

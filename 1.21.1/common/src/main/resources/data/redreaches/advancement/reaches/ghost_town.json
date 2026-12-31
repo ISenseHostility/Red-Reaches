@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/root",
+	"display": {
+		"icon": {
+			"id": "redreaches:weathered_planks"
+		},
+		"title": {
+			"translate": "advancements.redreaches.ghost_town.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.ghost_town.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

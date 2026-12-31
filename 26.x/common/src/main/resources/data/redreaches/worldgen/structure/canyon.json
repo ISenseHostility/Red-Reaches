@@ -1,0 +1,7 @@
+{
+	"type": "redreaches:site",
+	"site": "canyon",
+	"biomes": "#redreaches:reaches",
+	"spawn_overrides": {},
+	"step": "raw_generation"
+}

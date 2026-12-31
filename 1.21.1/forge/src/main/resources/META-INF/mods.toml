@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[52,)"
+license = "${license}"
+issueTrackerURL = "${homepage}/issues"
+
+[[mods]]
+modId = "redreaches"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${homepage}"
+logoFile = "redreaches_logo.png"
+description = '''${description}'''
+
+[[dependencies.redreaches]]
+modId = "forge"
+mandatory = true
+versionRange = "[52.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.redreaches]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

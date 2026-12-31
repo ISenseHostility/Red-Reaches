@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/canyon",
+	"display": {
+		"icon": {
+			"id": "redreaches:gold_pan"
+		},
+		"title": {
+			"translate": "advancements.redreaches.panned.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.panned.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

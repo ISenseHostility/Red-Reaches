@@ -1,0 +1,40 @@
+package io.redreaches.client;
+
+import io.redreaches.creature.Motion;
+import io.redreaches.platform.Beast;
+import io.redreaches.platform.Game;
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+
+/** The player's side of the mod. */
+public final class RedReachesClient {
+	/** Each mod loader has its own way to hand over what draws a creature. */
+	public interface Renderers {
+		<T extends Entity> void add(EntityType<? extends T> type, EntityRendererProvider<T> renderer);
+	}
+
+	private RedReachesClient() {
+	}
+
+	static ModelLayerLocation layer(Look<?> look) {
+		return new ModelLayerLocation(Game.id(look.name()), "main");
+	}
+
+	public static void layers(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> to) {
+		Look.ALL.forEach(look -> to.accept(layer(look), look.shape()));
+	}
+
+	public static void renderers(Renderers to) {
+		Look.ALL.forEach(look -> add(to, look));
+	}
+
+	private static <T extends Beast & Motion.Maker> void add(Renderers to, Look<T> look) {
+		to.<T>add(look.type().get(), context -> new BeastRenderer<>(context, look));
+	}
+
+}

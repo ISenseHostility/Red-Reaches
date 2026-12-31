@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"#": "redreaches:adobe",
+		"T": "redreaches:turquoise"
+	},
+	"pattern": [
+		"###",
+		"#T#",
+		"###"
+	],
+	"result": {
+		"id": "redreaches:painted_adobe",
+		"count": 8
+	}
+}

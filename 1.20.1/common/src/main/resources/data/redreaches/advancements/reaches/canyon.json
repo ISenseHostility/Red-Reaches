@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/root",
+	"display": {
+		"icon": {
+			"item": "minecraft:campfire"
+		},
+		"title": {
+			"translate": "advancements.redreaches.canyon.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.canyon.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

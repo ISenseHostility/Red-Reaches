@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/root",
+	"display": {
+		"icon": {
+			"item": "minecraft:red_sandstone"
+		},
+		"title": {
+			"translate": "advancements.redreaches.arch.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.arch.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

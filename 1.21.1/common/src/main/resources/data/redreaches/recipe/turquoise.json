@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "redreaches:turquoise_block"
+		}
+	],
+	"result": {
+		"id": "redreaches:turquoise",
+		"count": 9
+	}
+}

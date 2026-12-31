@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/ghost_town",
+	"display": {
+		"icon": {
+			"item": "redreaches:drifters_iron"
+		},
+		"title": {
+			"translate": "advancements.redreaches.duel.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.duel.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}

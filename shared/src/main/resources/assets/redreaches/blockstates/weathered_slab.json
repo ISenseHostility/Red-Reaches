@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "redreaches:block/weathered_slab"
+		},
+		"type=top": {
+			"model": "redreaches:block/weathered_slab_top"
+		},
+		"type=double": {
+			"model": "redreaches:block/weathered_planks"
+		}
+	}
+}

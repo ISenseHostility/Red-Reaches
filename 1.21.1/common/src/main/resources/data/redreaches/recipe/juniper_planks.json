@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"group": "planks",
+	"ingredients": [
+		{
+			"tag": "redreaches:juniper_logs"
+		}
+	],
+	"result": {
+		"id": "redreaches:juniper_planks",
+		"count": 4
+	}
+}

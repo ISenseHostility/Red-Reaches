@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "wooden_stairs",
+	"key": {
+		"#": "redreaches:weathered_planks"
+	},
+	"pattern": [
+		"#  ",
+		"## ",
+		"###"
+	],
+	"result": {
+		"id": "redreaches:weathered_stairs",
+		"count": 4
+	}
+}

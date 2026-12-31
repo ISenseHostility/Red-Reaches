@@ -1,0 +1,29 @@
+license = "${license}"
+issueTrackerURL = "${homepage}/issues"
+
+[[mods]]
+modId = "redreaches"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${homepage}"
+iconFile = "redreaches_icon.png"
+bannerFile = "redreaches_banner.png"
+description = '''${description}'''
+
+[[mixins]]
+config = "redreaches.mixins.json"
+
+[[dependencies.redreaches]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.4.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.redreaches]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.4.1,26.5)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,55 @@
+plugins {
+	id 'net.neoforged.moddev.legacyforge' version '2.0.152'
+}
+
+apply from: rootProject.file('gradle/mod.gradle')
+
+legacyForge {
+	version = "$minecraft_version-$forge_version"
+	mods {
+		redreaches {
+			sourceSet sourceSets.main
+		}
+	}
+	runs {
+		configureEach {
+			gameDirectory = file(playground)
+		}
+		client {
+			client()
+			if (stage) {
+				systemProperty 'redreaches.part', stage
+			}
+		}
+		server {
+			server()
+			programArgument '--nogui'
+		}
+	}
+}
+
+ext.finishedJar = tasks.named('reobfJar')
+
+mixin {
+	add sourceSets.main, 'redreaches.refmap.json'
+	config 'redreaches.mixins.json'
+	if (stage) {
+		config 'redreaches.stage.mixins.json'
+	}
+}
+
+dependencies {
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.named('jar') {
+	// How Forge learns of the mixins in a finished jar. Without it the game starts, but nothing of it is changed.
+	manifest.attributes('MixinConfigs': 'redreaches.mixins.json')
+}
+
+tasks.withType(ProcessResources).configureEach {
+	// A finished jar has other names for the game's parts than the source.
+	filesMatching('*.mixins.json') {
+		filter { it.replace('	"required": true,', '	"required": true,\n	"refmap": "redreaches.refmap.json",') }
+	}
+}

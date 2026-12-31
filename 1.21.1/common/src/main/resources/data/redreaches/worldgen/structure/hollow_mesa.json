@@ -1,0 +1,7 @@
+{
+	"type": "redreaches:site",
+	"site": "hollow_mesa",
+	"biomes": "#redreaches:reaches",
+	"spawn_overrides": {},
+	"step": "surface_structures"
+}

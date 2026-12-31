@@ -1,0 +1,93 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"flower": "redreaches:block/saguaro_flower",
+		"particle": "redreaches:block/saguaro_flower"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				12,
+				8
+			],
+			"to": [
+				14,
+				20,
+				8
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						4,
+						14,
+						12
+					],
+					"texture": "#flower"
+				},
+				"south": {
+					"uv": [
+						2,
+						4,
+						14,
+						12
+					],
+					"texture": "#flower"
+				}
+			}
+		},
+		{
+			"from": [
+				8,
+				12,
+				2
+			],
+			"to": [
+				8,
+				20,
+				14
+			],
+			"shade": false,
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						2,
+						4,
+						14,
+						12
+					],
+					"texture": "#flower"
+				},
+				"east": {
+					"uv": [
+						2,
+						4,
+						14,
+						12
+					],
+					"texture": "#flower"
+				}
+			}
+		}
+	]
+}

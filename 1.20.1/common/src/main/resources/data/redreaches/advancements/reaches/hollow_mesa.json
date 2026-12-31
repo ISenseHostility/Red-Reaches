@@ -1,0 +1,25 @@
+{
+	"parent": "redreaches:reaches/guided",
+	"display": {
+		"icon": {
+			"item": "redreaches:sun_carving"
+		},
+		"title": {
+			"translate": "advancements.redreaches.hollow_mesa.title"
+		},
+		"description": {
+			"translate": "advancements.redreaches.hollow_mesa.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	]
+}
