@@ -3,6 +3,7 @@ package io.redreaches.test;
 import io.redreaches.Content;
 import io.redreaches.block.SaguaroBlock;
 import io.redreaches.creature.Drifter;
+import io.redreaches.creature.DustDevil;
 import io.redreaches.creature.Rattlesnake;
 import io.redreaches.creature.SunWarden;
 import io.redreaches.creature.Vulture;
@@ -417,6 +418,42 @@ final class Checks {
 		int full = this.test.waitUntil(level -> ReachesTest.player(level).getMainHandItem().getDamageValue() == 0, 200);
 		check(full >= 0, "and drinks daylight again, after %d ticks", full);
 		this.clean();
+
+		for (Item item : List.of(Content.DRIFTERS_IRON, Content.SUNSTONE, Content.LASSO, Content.SNAKE_RATTLE)) {
+			this.ride(item);
+		}
+	}
+
+	/** Uses something from the saddle, looking past the horse's neck at a husk. */
+	private void ride(Item item) {
+		Mob husk = this.dummy("husk", 0, 2.5);
+		this.stand(0, 0, 0, 0);
+		Mob horse = this.dummy("horse", 0, 0);
+		this.test.hold(new ItemStack(item));
+		this.test.askPlayer(player -> {
+			player.getInventory().setItem(5, new ItemStack(Items.IRON_NUGGET));
+			return player.startRiding(horse);
+		});
+		// Getting on may turn one's head, and the player's side only hears of it a little later.
+		this.test.stage.waitFor(client -> client.player.getVehicle() != null, 200);
+		this.test.stage.waitTicks(5);
+		Vec3 at = this.heart.add(0, 0.4, 2.5);
+		for (int i = 0; i < 20 && !this.test.askPlayer(player -> player.getLookAngle().dot(at.subtract(player.getEyePosition()).normalize()) > 0.999); i++) {
+			this.test.lookAt(at);
+		}
+		// It has been used before, and needs its rest.
+		this.test.stage.waitTicks(item == Content.SNAKE_RATTLE ? 165 : 40);
+		boolean rode = this.test.askPlayer(player -> player.getVehicle() == horse);
+		this.use();
+		this.test.stage.waitTicks(3);
+		String what = name(new ItemStack(item));
+		check(husk.getHealth() < husk.getMaxHealth() || husk.isOnFire() || !husk.getActiveEffects().isEmpty(), "from a horse, %s reaches a husk", what);
+		check(rode && horse.getHealth() == horse.getMaxHealth() && !horse.isOnFire() && horse.getActiveEffects().isEmpty(), "and leaves the horse alone, which has %.1f of %.1f and %d effects", horse.getHealth(), horse.getMaxHealth(), horse.getActiveEffects().size());
+		this.test.askPlayer(player -> {
+			player.stopRiding();
+			return null;
+		});
+		this.clean();
 	}
 
 	// ---- The smaller creatures
@@ -503,6 +540,13 @@ final class Checks {
 		}, 120);
 		check(flown >= 0, "and a player too, %.1f blocks, after %d ticks", top[0], flown);
 		this.clean();
+		BlockPos spot = BlockPos.containing(this.heart).offset(6, -1, 6);
+		BlockState roof = Blocks.TERRACOTTA.defaultBlockState();
+		check(!this.uncovers(spot, roof, Blocks.RED_SANDSTONE.defaultBlockState()), "a dust devil leaves a terracotta floor alone");
+		BlockState[] rock = this.test.ask(level -> new BlockState[] {Game.layers(level).redreaches$layer(spot.getX(), spot.getY(), spot.getZ()), Game.layers(level).redreaches$layer(spot.getX(), spot.getY() - 1, spot.getZ())});
+		check(this.uncovers(spot, rock[0], rock[1]), "but uncovers something in the rock of the badlands");
+		check(this.uncovers(spot, Blocks.RED_SAND.defaultBlockState(), Blocks.RED_SANDSTONE.defaultBlockState()), "and in the sand");
+		this.clean();
 		this.test.ask(level -> {
 			ServerPlayer player = ReachesTest.player(level);
 			for (EntityType<? extends Mob> type : List.of(Content.VULTURE, Content.RATTLESNAKE, Content.DRIFTER, Content.TUMBLEWEED)) {
@@ -521,6 +565,22 @@ final class Checks {
 		});
 		check(left.size() > 4, "twelve of each leave %s", left);
 		this.clean();
+	}
+
+	/** Whether a dust devil finds something in this block, on top of that one. */
+	private boolean uncovers(BlockPos spot, BlockState top, BlockState under) {
+		this.test.ask(level -> {
+			level.setBlockAndUpdate(spot.below(), under);
+			level.setBlockAndUpdate(spot, top);
+			return null;
+		});
+		this.settle(Content.DUST_DEVIL, 6, 0, 6);
+		return this.test.ask(level -> {
+			DustDevil devil = this.one(level, DustDevil.class);
+			devil.uncover(level);
+			devil.discard();
+			return level.getBlockState(spot).is(Blocks.SUSPICIOUS_SAND);
+		});
 	}
 
 	private void duel() {
@@ -716,13 +776,38 @@ final class Checks {
 		this.test.command("gamemode spectator @p");
 		int asleep = this.test.waitUntil(level -> warden.isAsleep(), 400);
 		check(asleep > 0 && this.test.ask(level -> !level.getEntitiesOfClass(ItemEntity.class, new AABB(seal).inflate(6), one -> one.getItem().is(Content.SUN_DISC)).isEmpty()), "left alone he goes back to sleep and gives the disc back, after %d ticks", asleep);
+		check(this.test.ask(level -> {
+			ItemEntity disc = level.getEntitiesOfClass(ItemEntity.class, new AABB(seal).inflate(6), one -> one.getItem().is(Content.SUN_DISC)).stream().findFirst().orElse(null);
+			if (disc == null) {
+				return false;
+			}
+			Game.hurt(level, disc, level.damageSources().explosion(null, null), 50);
+			for (int i = 0; i < 6100 && disc.isAlive(); i++) {
+				disc.tick();
+			}
+			return disc.isAlive() && disc.blockPosition().closerThan(seal, 3);
+		}), "and it is still there when nobody comes back for it in five minutes");
 
 		this.test.command(ReachesTest.at("tp @p %.2f %.2f %.2f", stand.x, stand.y, stand.z));
 		this.test.command("gamemode survival @p");
 		this.test.command("effect give @p minecraft:resistance 1000 2 true");
 		this.test.stage.waitTicks(5);
 		this.test.hold(new ItemStack(Content.SUN_DISC));
+		// However far he had got before he sat down again.
+		Vec3 seat = this.test.ask(level -> {
+			Vec3 from = warden.position();
+			warden.setPos(seal.getX() + 27.5, from.y, seal.getZ() + 0.5);
+			return from;
+		});
 		this.useOn(seal);
+		check(warden.doing() == SunWarden.Doing.WAKING, "the disc also wakes him from the far end of the hall");
+		this.test.ask(level -> {
+			warden.setPos(seat);
+			if (warden.isAsleep()) {
+				warden.wake(seal);
+			}
+			return null;
+		});
 		int up = this.test.waitUntil(level -> warden.doing() == SunWarden.Doing.WALKING, 120);
 		check(up > 0, "the second time as well, and he is up after %d ticks", up);
 		TreeSet<String> did = new TreeSet<>();

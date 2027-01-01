@@ -35,7 +35,7 @@ public class SnakeRattle extends Gadget {
 		for (int i = 0; i < 3; i++) {
 			server.playSound(null, player.blockPosition(), Noises.RATTLE, SoundSource.PLAYERS, 1.4F, 1.6F + i * 0.17F);
 		}
-		for (PathfinderMob mob : server.getEntitiesOfClass(PathfinderMob.class, player.getBoundingBox().inflate(HEARD), mob -> mob.isAlive() && !(mob instanceof SunWarden) && !(mob instanceof Drifter))) {
+		for (PathfinderMob mob : server.getEntitiesOfClass(PathfinderMob.class, player.getBoundingBox().inflate(HEARD), mob -> mob.isAlive() && !mob.isPassengerOfSameVehicle(player) && !(mob instanceof SunWarden) && !(mob instanceof Drifter))) {
 			mob.setTarget(null);
 			if (mob instanceof Creeper creeper) {
 				creeper.setSwellDir(-1);

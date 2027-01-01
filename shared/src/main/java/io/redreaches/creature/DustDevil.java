@@ -72,11 +72,20 @@ public class DustDevil extends Beast implements Motion.Maker {
 		}
 	}
 
+	/** Whether this has always been here. What somebody has built has other colours, or something else under it. */
+	private static boolean isRock(ServerLevel level, BlockPos pos) {
+		return isLayer(level, pos) && isLayer(level, pos.below());
+	}
+
+	private static boolean isLayer(ServerLevel level, BlockPos pos) {
+		return level.getBlockState(pos).equals(Game.layers(level).redreaches$layer(pos.getX(), pos.getY(), pos.getZ()));
+	}
+
 	/** Blows the sand off something that has been lying here for a long time. */
-	private void uncover(ServerLevel level) {
+	public void uncover(ServerLevel level) {
 		BlockPos pos = this.blockPosition().below();
 		BlockState there = level.getBlockState(pos);
-		if (!there.is(BlockTags.SAND) && !there.is(BlockTags.TERRACOTTA) || there.hasBlockEntity() || !level.getBlockState(pos.above()).isAir() || !level.getBlockState(pos.below()).isSolid()) {
+		if (!there.is(BlockTags.SAND) && !isRock(level, pos) || there.hasBlockEntity() || !level.getBlockState(pos.above()).isAir() || !level.getBlockState(pos.below()).isSolid()) {
 			return;
 		}
 		level.setBlockAndUpdate(pos, Blocks.SUSPICIOUS_SAND.defaultBlockState());

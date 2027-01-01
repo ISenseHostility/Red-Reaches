@@ -36,6 +36,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -213,6 +214,12 @@ public final class Game {
 
 	public static void scare(LivingEntity target, int ticks) {
 		target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
+	}
+
+	/** Has something that lies around stay there until somebody takes it. */
+	public static void keep(ItemEntity item) {
+		item.setUnlimitedLifetime();
+		item.setPermanentlyInvulnerable(true);
 	}
 
 	public static ServerBossEvent bossBar(LivingEntity boss) {

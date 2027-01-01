@@ -137,7 +137,7 @@ final class Props {
 	}
 
 	static Mob mob(ServerLevel level, String name) {
-		return (Mob) (name.equals("pig") ? EntityType.PIG : EntityType.HUSK).create(level);
+		return (Mob) (name.equals("pig") ? EntityType.PIG : name.equals("horse") ? EntityType.HORSE : EntityType.HUSK).create(level);
 	}
 
 	static void put(Entity one, Vec3 at) {

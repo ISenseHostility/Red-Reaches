@@ -23,8 +23,9 @@ public final class Shots {
 		return from instanceof Player player ? level.damageSources().playerAttack(player) : level.damageSources().mobAttack(from);
 	}
 
+	/** Whoever is in the way, except for the one who shoots, the horse underneath and anyone else on it. */
 	private static List<LivingEntity> inLine(ServerLevel level, LivingEntity from, Vec3 start, Vec3 end, double wide) {
-		return level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(wide + 0.5), other -> other != from && other.isAlive() && !other.isSpectator() && !(other instanceof DustDevil)).stream()
+		return level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(wide + 0.5), other -> !other.isPassengerOfSameVehicle(from) && other.isAlive() && !other.isSpectator() && !(other instanceof DustDevil)).stream()
 			.filter(other -> {
 				AABB body = other.getBoundingBox().inflate(wide + 0.1);
 				return body.contains(start) || body.clip(start, end).isPresent();

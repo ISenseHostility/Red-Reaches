@@ -27,6 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -117,7 +118,11 @@ public class SunWarden extends Beast implements Enemy, Motion.Maker {
 	}
 
 	private static void popDisc(ServerLevel level, BlockPos seal) {
-		net.minecraft.world.level.block.Block.popResource(level, seal.above(), new ItemStack(Content.SUN_DISC));
+		ItemEntity disc = new ItemEntity(level, seal.getX() + 0.5, seal.getY() + 0.7, seal.getZ() + 0.5, new ItemStack(Content.SUN_DISC));
+		disc.setDeltaMovement(Vec3.ZERO);
+		disc.setDefaultPickUpDelay();
+		Game.keep(disc);
+		level.addFreshEntity(disc);
 	}
 
 	private Player rival(ServerLevel level) {

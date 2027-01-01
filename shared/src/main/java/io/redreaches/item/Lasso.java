@@ -38,7 +38,7 @@ public class Lasso extends Gadget {
 		server.playSound(null, player.blockPosition(), Noises.WHIP, SoundSource.PLAYERS, 1, 0.7F);
 		Vec3 eye = player.getEyePosition();
 		Vec3 end = eye.add(player.getLookAngle().scale(REACH));
-		LivingEntity caught = server.getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), other -> other instanceof Mob && other.isAlive() && !(other instanceof DustDevil)).stream()
+		LivingEntity caught = server.getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), other -> other instanceof Mob && other.isAlive() && !other.isPassengerOfSameVehicle(player) && !(other instanceof DustDevil)).stream()
 			.filter(other -> other.getBoundingBox().inflate(0.45).clip(eye, end).isPresent() && player.hasLineOfSight(other))
 			.min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
 		Vec3 loop = caught == null ? end : caught.getBoundingBox().getCenter();

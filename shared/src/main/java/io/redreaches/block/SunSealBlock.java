@@ -41,7 +41,8 @@ public class SunSealBlock extends PlainBlock {
 
 	@Override
 	protected boolean clicked(ServerLevel level, BlockPos pos, BlockState state, Player player, ItemStack held) {
-		List<SunWarden> wardens = level.getEntitiesOfClass(SunWarden.class, new AABB(pos).inflate(24), warden -> warden.isAlive());
+		// He may have gone after somebody before he sat down again.
+		List<SunWarden> wardens = level.getEntitiesOfClass(SunWarden.class, new AABB(pos).inflate(40), warden -> warden.isAlive());
 		if (!held.is(Content.SUN_DISC)) {
 			Game.tell(player, Component.translatable(wardens.isEmpty() ? "block.redreaches.sun_seal.quiet" : "block.redreaches.sun_seal.empty"));
 			return true;
