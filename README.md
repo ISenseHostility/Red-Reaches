@@ -8,7 +8,7 @@ Follow a vulture, outdraw a dead man, and give the sun back to the one who was k
 
 [![Build](https://github.com/ISenseHostility/Red-Reaches/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ISenseHostility/Red-Reaches/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-35b3a4?labelColor=2c1a47)](LICENSE)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-e48a47?labelColor=2c1a47)](CHANGELOG.md)
+[![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-e48a47?labelColor=2c1a47)](CHANGELOG.md)
 ![Client and server](https://img.shields.io/badge/needed_on-client_%26_server-853a58?labelColor=2c1a47)
 
 ![Minecraft 26.x LTS](https://img.shields.io/badge/Minecraft-26.x_LTS-1f7a78?labelColor=2c1a47)

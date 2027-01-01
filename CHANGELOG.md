@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+**Fixes only**, for every version and loader.
+
+- **Shoot from the saddle.** Drifter's Iron and the sunstone no longer hit the horse you sit on, or anyone riding along with you. The lasso no longer catches your own horse, and the snake rattle no longer scares it.
+- **The sun disc waits for you.** When the Sun Warden goes back to sleep, the disc now stays on the seal until somebody takes it. Before, it was gone after five minutes, and an explosion could destroy it.
+- **The Sun Warden wakes wherever he fell asleep.** If he had followed somebody far enough from the seal, the disc could no longer wake him.
+- **Dust devils leave your buildings alone.** They could turn a terracotta roof or floor into suspicious sand. Now they only dig in sand and in the natural rock of the badlands.
+
 ## 0.1.0
 
 **The first release.** For Minecraft 1.20.1, 1.21.1 and 26.x, each on Fabric, NeoForge and Forge. All three are LTS lines and get the same content.
