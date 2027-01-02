@@ -1,4 +1,9 @@
 {
+	"0.1.2": {
+		"status": "publishing",
+		"commit": "21260c27bb96be3da2bb15968cd269dbcf4d099a",
+		"files": {}
+	},
 	"0.1.1": {
 		"status": "published",
 		"commit": "5887417bfedd8ba92a4e61119837fbba8f5cfb69",

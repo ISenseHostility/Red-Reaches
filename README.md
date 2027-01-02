@@ -8,7 +8,7 @@ Follow a vulture, outdraw a dead man, and give the sun back to the one who was k
 
 [![Build](https://github.com/ISenseHostility/Red-Reaches/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ISenseHostility/Red-Reaches/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-35b3a4?labelColor=2c1a47)](LICENSE)
-[![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-e48a47?labelColor=2c1a47)](CHANGELOG.md)
+[![Version 0.1.2](https://img.shields.io/badge/version-0.1.2-e48a47?labelColor=2c1a47)](CHANGELOG.md)
 ![Client and server](https://img.shields.io/badge/needed_on-client_%26_server-853a58?labelColor=2c1a47)
 
 ![Minecraft 26.x LTS](https://img.shields.io/badge/Minecraft-26.x_LTS-1f7a78?labelColor=2c1a47)
@@ -50,7 +50,7 @@ The badlands are one of the best-looking places in Minecraft, and there is almos
 
 - **Canyons.** More than 200 blocks long, with a river at the bottom, slot canyons off to the sides, the remains of a trestle bridge overhead, and a prospector's camp by the water.
 - **Arches and hoodoos.** Natural stone, in the same bands of colour as the land around it.
-- **Saguaros.** They grow slowly, put out arms and carry fruit. Cut one at the foot and the whole thing comes down.
+- **Saguaros.** They grow slowly, put out arms and carry fruit, also where you plant them. Cut one at the foot and the whole thing comes down.
 - **Junipers, agave, sagebrush and desert marigolds.** Junipers are a full set of wood. Agave gives string.
 - **Turquoise**, in the rock and in the river, for tools of the trade, paint and a block that looks good next to terracotta.
 
@@ -85,7 +85,7 @@ The badlands are one of the best-looking places in Minecraft, and there is almos
 
 - **Gold pan.** Use it on sand or gravel at the water. Mostly gold, now and then more.
 - **Lasso.** Pulls animals and monsters to you and holds them there for a moment.
-- **Snake rattle.** Shake it, and monsters nearby think better of it.
+- **Snake rattle.** Shake it, and monsters nearby run from you for five seconds. Only the biggest do not care.
 - **Drifter's Iron.** Takes iron nuggets. Hits hard, loads slowly.
 - **Sunstone.** Six beams of stored daylight. Carry it through the sun to fill it again.
 - **Adobe**, plain, painted and carved, and **weathered planks**, so you can build a town of your own.

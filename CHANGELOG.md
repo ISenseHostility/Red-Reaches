@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+**Fixes only**, for every version and loader.
+
+- **The snake rattle scares monsters for real.** They were pushed back, and then came straight at you again. Now they run and keep away for five seconds. Hit one and it turns round at once. Anything as big as a ravager is not afraid.
+- **Saguaros you plant put out arms.** Once one has grown four blocks high, it slowly gets up to two arms, and those flower and carry fruit as well. Leave some air around it. Older ones, such as those that came with the land, can get a second arm too.
+- **Vultures leave again.** One that had shown somebody the way stayed in the world for good, and with three of those around, no others came. Those that already stayed behind are still there.
+
 ## 0.1.1
 
 **Fixes only**, for every version and loader.
