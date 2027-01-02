@@ -4,7 +4,8 @@
 	"package": "io.redreaches.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"LayersMixin"
+		"LayersMixin",
+		"MobMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

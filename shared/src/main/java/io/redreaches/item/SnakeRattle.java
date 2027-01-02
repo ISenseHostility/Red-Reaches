@@ -2,6 +2,7 @@ package io.redreaches.item;
 
 import io.redreaches.Noises;
 import io.redreaches.creature.Drifter;
+import io.redreaches.creature.Fright;
 import io.redreaches.creature.SunWarden;
 import io.redreaches.platform.Gadget;
 import io.redreaches.platform.Game;
@@ -36,7 +37,6 @@ public class SnakeRattle extends Gadget {
 			server.playSound(null, player.blockPosition(), Noises.RATTLE, SoundSource.PLAYERS, 1.4F, 1.6F + i * 0.17F);
 		}
 		for (PathfinderMob mob : server.getEntitiesOfClass(PathfinderMob.class, player.getBoundingBox().inflate(HEARD), mob -> mob.isAlive() && !mob.isPassengerOfSameVehicle(player) && !(mob instanceof SunWarden) && !(mob instanceof Drifter))) {
-			mob.setTarget(null);
 			if (mob instanceof Creeper creeper) {
 				creeper.setSwellDir(-1);
 			}
@@ -44,9 +44,12 @@ public class SnakeRattle extends Gadget {
 			way = way.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : way.normalize();
 			mob.setDeltaMovement(way.x * 0.75, 0.32, way.z * 0.75);
 			Game.nudge(mob);
-			Vec3 to = mob.position().add(way.scale(12));
-			mob.getNavigation().moveTo(to.x, to.y, to.z, 1.6);
-			Game.scare(mob, 100);
+			if (!Fright.strike(mob, player)) {
+				mob.setTarget(null);
+				Vec3 to = mob.position().add(way.scale(12));
+				mob.getNavigation().moveTo(to.x, to.y, to.z, 1.6);
+			}
+			Game.scare(mob, Fright.LASTS);
 			server.sendParticles(ParticleTypes.NOTE, mob.getX(), mob.getY() + mob.getBbHeight() + 0.3, mob.getZ(), 1, 0, 0, 0, 0);
 		}
 		return true;

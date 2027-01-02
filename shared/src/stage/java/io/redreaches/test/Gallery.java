@@ -35,6 +35,8 @@ final class Gallery {
 			this.town();
 		} else if (which.equals("mesa")) {
 			this.mesa();
+		} else if (which.equals("plants")) {
+			this.plants();
 		} else if (which.equals("beasts")) {
 			this.beasts();
 		}
@@ -182,6 +184,23 @@ final class Gallery {
 			this.shoot("vultures" + side, high.add(7, -3.5, 0), high.add(-3, 0.3, 0));
 			this.clear();
 		}
+	}
+
+	/** Saguaros that somebody has planted in a row, long ago. */
+	private void plants() {
+		BlockPos at = this.test.find("arch").offset(0, 0, 60);
+		this.test.go(new Vec3(at.getX(), 170, at.getZ()));
+		this.wait(at, 5);
+		this.time(DAY);
+		for (int i = -1; i <= 1; i++) {
+			Vec3 foot = this.stand(at.getX() + i * 5 + 0.5, at.getZ() + 0.5);
+			this.test.ask(level -> {
+				Checks.plant(level, BlockPos.containing(foot));
+				return null;
+			});
+		}
+		Vec3 middle = this.stand(at.getX() + 2.5, at.getZ() + 2.5);
+		this.shoot("planted", middle.add(-2, 5, 11), middle.add(-2, 2, -2));
 	}
 
 	// ---- What all of them need

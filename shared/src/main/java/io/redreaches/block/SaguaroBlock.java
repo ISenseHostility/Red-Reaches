@@ -32,6 +32,10 @@ public class SaguaroBlock extends PlainBlock {
 	public static final BooleanProperty BLOOMING = BooleanProperty.create("blooming");
 	private static final Map<Direction, BooleanProperty> SIDES = PipeBlock.PROPERTY_BY_DIRECTION;
 	private static final VoxelShape[] SHAPES = new VoxelShape[64];
+	/** How high one grows by itself. Those that came with the land can be higher. */
+	private static final int GROWN = 4;
+	private static final int MOST_HIGH = 16;
+	private static final int MOST_ARMS = 2;
 
 	static {
 		VoxelShape core = Block.box(3, 3, 3, 13, 13, 13);
@@ -119,6 +123,9 @@ public class SaguaroBlock extends PlainBlock {
 	@Override
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!level.getBlockState(pos.above()).isAir()) {
+			if (random.nextInt(12) == 0) {
+				this.branch(level, pos, random);
+			}
 			return;
 		}
 
@@ -126,12 +133,54 @@ public class SaguaroBlock extends PlainBlock {
 		while (high < 8 && level.getBlockState(pos.below(high)).is(this)) {
 			high++;
 		}
-		if (high < 4 && Growth.isSoil(level.getBlockState(pos.below(high))) && random.nextInt(8) == 0) {
+		// An arm always turns up once it has come out of the trunk.
+		boolean young = high < GROWN && Growth.isSoil(level.getBlockState(pos.below(high))) || high == 1 && isElbow(level, pos);
+		if (young && random.nextInt(8) == 0) {
 			level.setBlockAndUpdate(pos.above(), this.defaultBlockState().setValue(side(Direction.DOWN), true));
 			level.setBlockAndUpdate(pos, state.setValue(side(Direction.UP), true).setValue(BLOOMING, false));
 		} else if (!state.getValue(BLOOMING) && random.nextInt(10) == 0) {
 			level.setBlockAndUpdate(pos, state.setValue(BLOOMING, true));
 		}
+	}
+
+	/** Whether it holds on to a trunk beside it, with nothing underneath. */
+	private boolean isElbow(ServerLevel level, BlockPos pos) {
+		if (!level.getBlockState(pos.below()).isAir()) {
+			return false;
+		}
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			if (level.getBlockState(pos).getValue(side(side)) && level.getBlockState(pos.relative(side)).is(this)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Puts out an arm, if this is the trunk of a grown one that does not have enough of them yet. */
+	private void branch(ServerLevel level, BlockPos pos, RandomSource random) {
+		if (!level.getBlockState(pos.below()).is(this) || !level.getBlockState(pos.below(2)).is(this)) {
+			return;
+		}
+		BlockPos foot = pos;
+		while (pos.getY() - foot.getY() < MOST_HIGH && level.getBlockState(foot.below()).is(this)) {
+			foot = foot.below();
+		}
+		if (!Growth.isSoil(level.getBlockState(foot.below()))) {
+			return;
+		}
+		int high = 0;
+		int arms = 0;
+		for (; high < MOST_HIGH && level.getBlockState(foot.above(high)).is(this); high++) {
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				arms += level.getBlockState(foot.above(high)).getValue(side(side)) ? 1 : 0;
+			}
+		}
+		Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+		BlockPos arm = pos.relative(side);
+		if (high < GROWN || arms >= MOST_ARMS || !level.getBlockState(arm).isAir() || !level.getBlockState(arm.above()).isAir() || !level.getBlockState(arm.below()).isAir()) {
+			return;
+		}
+		level.setBlockAndUpdate(arm, this.defaultBlockState().setValue(side(side.getOpposite()), true));
 	}
 
 	@Override

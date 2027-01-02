@@ -145,7 +145,6 @@ public class Vulture extends Beast implements Motion.Maker {
 			if (this.goal != null) {
 				this.guiding = GUIDES_FOR;
 				this.middle = this.position();
-				this.setPersistenceRequired();
 				Game.tell(player, Component.translatable("entity.redreaches.vulture.guides"));
 				Game.award(player, "guided");
 			} else {

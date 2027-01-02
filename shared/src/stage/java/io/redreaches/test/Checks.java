@@ -343,6 +343,8 @@ final class Checks {
 		check(this.lying(Content.SAGUARO_FRUIT) > 0 && !this.test.ask(level -> level.getBlockState(root).getValue(SaguaroBlock.BLOOMING)), "one can pick its fruit");
 
 		this.clean();
+		this.planted(root);
+		this.clean();
 		boolean grown = this.test.ask(level -> {
 			level.setBlockAndUpdate(root.below(), Blocks.RED_SAND.defaultBlockState());
 			level.setBlockAndUpdate(root, Content.JUNIPER_SAPLING.defaultBlockState());
@@ -353,6 +355,53 @@ final class Checks {
 		});
 		check(grown && this.count(Content.JUNIPER_LOG, 12, 13) > 2 && this.count(Content.JUNIPER_LEAVES, 12, 13) > 10, "a sapling becomes a juniper with %d logs and %d leaves", this.count(Content.JUNIPER_LOG, 12, 13), this.count(Content.JUNIPER_LEAVES, 12, 13));
 		this.clean();
+	}
+
+	/** Puts down a single piece of saguaro, and lets a very long time go by for it. */
+	static void plant(ServerLevel level, BlockPos root) {
+		level.setBlockAndUpdate(root.below(), Blocks.RED_SAND.defaultBlockState());
+		level.setBlockAndUpdate(root, Content.SAGUARO.defaultBlockState().setValue(SaguaroBlock.side(Direction.DOWN), true));
+		for (int i = 0; i < 3000; i++) {
+			for (BlockPos pos : BlockPos.betweenClosed(root.offset(-2, 0, -2), root.offset(2, 9, 2))) {
+				BlockState there = level.getBlockState(pos);
+				if (there.is(Content.SAGUARO)) {
+					there.randomTick(level, pos.immutable(), level.getRandom());
+				}
+			}
+		}
+	}
+
+	/** What becomes of a single piece of saguaro that somebody has put down, after a very long time. */
+	private void planted(BlockPos root) {
+		int[] found = this.test.ask(level -> {
+			plant(level, root);
+			int trunk = 0;
+			while (level.getBlockState(root.above(trunk)).is(Content.SAGUARO)) {
+				trunk++;
+			}
+			int arms = 0;
+			int tips = 0;
+			for (int up = 0; up < trunk; up++) {
+				for (Direction side : Direction.Plane.HORIZONTAL) {
+					BlockPos elbow = root.above(up).relative(side);
+					BlockState there = level.getBlockState(elbow);
+					if (there.is(Content.SAGUARO) && there.getValue(SaguaroBlock.side(side.getOpposite())) && level.getBlockState(root.above(up)).getValue(SaguaroBlock.side(side))) {
+						arms++;
+						BlockState tip = level.getBlockState(elbow.above());
+						tips += there.getValue(SaguaroBlock.side(Direction.UP)) && tip.is(Content.SAGUARO) && tip.getValue(SaguaroBlock.BLOOMING) ? 1 : 0;
+					}
+				}
+			}
+			return new int[] {trunk, arms, tips};
+		});
+		int parts = this.count(Content.SAGUARO, 12, 13);
+		check(found[0] == 4 && found[1] == 2 && found[2] == 2 && parts == 8, "a planted saguaro grows %d high and puts out %d arms, %d of them in bloom, with %d parts in all", found[0], found[1], found[2], parts);
+		this.test.stage.waitTicks(5);
+		boolean stood = this.count(Content.SAGUARO, 12, 13) == parts;
+		this.test.askPlayer(player -> player.gameMode.destroyBlock(root));
+		this.test.stage.waitTicks(40);
+		int lie = this.lying(Content.SAGUARO.asItem());
+		check(stood && this.count(Content.SAGUARO, 12, 13) == 0 && lie <= parts, "it holds, and comes down whole as well, leaving %d on the ground", lie);
 	}
 
 	// ---- Things to use
@@ -392,6 +441,7 @@ final class Checks {
 		this.test.stage.waitTicks(20);
 		check(this.test.askPlayer(player -> player.distanceTo(husk) > 5 && player.distanceTo(other) > 5 && Props.isWeak(husk)), "the rattle drove two husks off");
 		this.clean();
+		this.fright();
 
 		Mob target = this.dummy("husk", 0, 10);
 		this.stand(0, 0, 0, 3);
@@ -422,6 +472,44 @@ final class Checks {
 		for (Item item : List.of(Content.DRIFTERS_IRON, Content.SUNSTONE, Content.LASSO, Content.SNAKE_RATTLE)) {
 			this.ride(item);
 		}
+	}
+
+	/** Shakes the rattle at a husk that means it, and looks for how long that helps. */
+	private void fright() {
+		this.test.stage.waitTicks(165);
+		this.stand(0, 0, 0, 0);
+		this.test.command("effect give @p minecraft:resistance 1000 3 true");
+		Mob angry = this.test.ask(level -> {
+			Mob mob = Props.mob(level, "husk");
+			Props.put(mob, this.heart.add(0, 0, 6));
+			mob.setPersistenceRequired();
+			level.addFreshEntity(mob);
+			return mob;
+		});
+		int wants = this.test.waitUntil(level -> angry.getTarget() != null && angry.distanceTo(ReachesTest.player(level)) < 4, 200);
+		this.test.hold(new ItemStack(Content.SNAKE_RATTLE));
+		this.use();
+		this.test.stage.waitTicks(20);
+		double[] near = {99, 0};
+		int dared = this.test.waitUntil(level -> {
+			double far = angry.distanceTo(ReachesTest.player(level));
+			near[0] = Math.min(near[0], far);
+			near[1] = Math.max(near[1], far);
+			return angry.getTarget() != null;
+		}, 70);
+		check(wants >= 0 && dared < 0 && near[0] > 5 && near[1] > 8, "an angry husk runs from it, and stays %.1f to %.1f blocks away", near[0], near[1]);
+		int back = this.test.waitUntil(level -> angry.getTarget() != null, 200);
+		check(back >= 0 && angry.isAlive(), "and dares to come back later, after %d more ticks", back);
+
+		this.test.waitUntil(level -> angry.distanceTo(ReachesTest.player(level)) < 4, 300);
+		this.test.stage.waitTicks(60);
+		this.use();
+		this.test.stage.waitTicks(10);
+		boolean ran = this.test.ask(level -> angry.getTarget() == null);
+		this.test.ask(level -> Game.hurt(level, angry, level.damageSources().playerAttack(ReachesTest.player(level)), 1));
+		int hitsBack = this.test.waitUntil(level -> angry.getTarget() != null, 30);
+		check(ran && hitsBack >= 0, "but one that is hit turns round at once, after %d ticks", hitsBack);
+		this.clean();
 	}
 
 	/** Uses something from the saddle, looking past the horse's neck at a husk. */
@@ -460,7 +548,10 @@ final class Checks {
 
 	private void small() {
 		this.stand(0, 0, 0, 30);
-		this.settle(Content.VULTURE, 8, 10, 8);
+		this.test.ask(level -> {
+			Game.release(level, Content.VULTURE, BlockPos.containing(this.heart.x + 8, FLOOR + 10, this.heart.z + 8), 0);
+			return null;
+		});
 		long[] slowest = {0, System.nanoTime()};
 		this.test.askPlayer(player -> {
 			Props.toss(player, new ItemStack(Items.ROTTEN_FLESH));
@@ -489,6 +580,9 @@ final class Checks {
 			this.test.stage.waitTicks(100);
 			double after = this.of(Vulture.class, vulture -> Math.hypot(vulture.goal().getX() - vulture.getX(), vulture.goal().getZ() - vulture.getZ()), 0.0);
 			check(after < before - 5, "it leads the way: %.0f and then %.0f to go", before, after);
+			check(!this.leaves(), "it does not leave while it does");
+			this.test.ask(level -> Game.hurt(level, this.one(level, Vulture.class), level.damageSources().playerAttack(ReachesTest.player(level)), 1));
+			check(this.leaves(), "but flies off for good when it is done and nobody is near");
 		}
 		this.clean();
 
@@ -565,6 +659,18 @@ final class Checks {
 		});
 		check(left.size() > 4, "twelve of each leave %s", left);
 		this.clean();
+	}
+
+	/** Whether the vulture would be gone if everybody were far away. */
+	private boolean leaves() {
+		return this.test.ask(level -> {
+			Vulture vulture = this.one(level, Vulture.class);
+			Vec3 from = vulture.position();
+			vulture.setPos(from.x + 400, from.y, from.z);
+			vulture.checkDespawn();
+			vulture.setPos(from);
+			return vulture.isRemoved();
+		});
 	}
 
 	/** Whether a dust devil finds something in this block, on top of that one. */
